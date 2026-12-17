@@ -6,10 +6,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 @keyframes ambientGlow{to{opacity:.55;transform:scale(1.04)}}
 a{color:var(--ac)}h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;margin:.2em 0}h2{margin-top:2.5rem}
 .nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:.6rem 5%;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
-.brand{display:flex;align-items:center;gap:.6rem;color:var(--tx);text-decoration:none;font-size:1.2rem}
+.brand{display:flex;align-items:center;gap:.6rem;white-space:nowrap;color:var(--tx);text-decoration:none;font-size:1.2rem}
 .brand img{width:42px;height:42px;border-radius:10px;background:#000;object-fit:cover}
-#links{display:flex;align-items:center;gap:.45rem}
-#links a{color:var(--tx);text-decoration:none;padding:.38rem .7rem;border:1px solid transparent;border-radius:999px;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(120deg,color-mix(in srgb,var(--ac) 45%,transparent),color-mix(in srgb,#34d399 45%,transparent)) border-box;transition:transform .2s,box-shadow .2s,color .2s}
+#links{display:flex;align-items:center;gap:.3rem}
+#links a{color:var(--tx);text-decoration:none;white-space:nowrap;font-size:.93rem;padding:.38rem .55rem;border:1px solid transparent;border-radius:999px;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(120deg,color-mix(in srgb,var(--ac) 45%,transparent),color-mix(in srgb,#34d399 45%,transparent)) border-box;transition:transform .2s,box-shadow .2s,color .2s}
 #links a:hover,#links a.on{color:var(--tx);transform:translateY(-1px);box-shadow:0 4px 16px color-mix(in srgb,var(--ac) 20%,transparent);background:linear-gradient(120deg,color-mix(in srgb,var(--ac) 15%,var(--bg)),color-mix(in srgb,#34d399 13%,var(--bg))) padding-box,linear-gradient(120deg,var(--ac),#34d399) border-box}
 #links a.admin-nav{color:#052d25;font-weight:700;background:linear-gradient(120deg,#6ee7b7,#34d399);border:1px solid #34d399;box-shadow:0 4px 16px color-mix(in srgb,#34d399 25%,transparent)}
 #links a.admin-nav:hover,#links a.admin-nav.on{color:#052d25;background:linear-gradient(120deg,#a7f3d0,#34d399);box-shadow:0 6px 20px color-mix(in srgb,#34d399 40%,transparent)}
@@ -78,6 +78,24 @@ footer{text-align:center;padding:2rem 5%;border-top:1px solid var(--bd);color:va
 @keyframes botFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
 @media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:2rem}#menu{display:block}
 #links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;padding:1rem 5%;background:var(--bg);border-bottom:1px solid var(--bd)}#links.open{display:flex}#links a{width:100%}}
-@media(min-width:801px) and (max-width:1100px){#menu{display:block}
+@media(min-width:801px) and (max-width:1299px){#menu{display:block}
 #links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;padding:1rem 5%;background:var(--bg);border-bottom:1px solid var(--bd)}#links.open{display:flex}#links a{width:100%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== Fixed-size nav buttons (same width/height on every page and state) ===== */
+.nav{padding-inline:2.5%}
+#links{gap:.35rem}
+#links>a,#links>button{box-sizing:border-box;flex:0 0 auto;width:84px;height:42px;padding:0 .3rem;display:inline-flex;align-items:center;justify-content:center;text-align:center;font-size:.76rem;line-height:1.1;white-space:normal;position:relative;overflow:hidden;animation:navIn .5s both;animation-delay:calc(var(--i,0)*50ms)}
+#links>#theme{width:42px;padding:0;font-size:1.1rem;animation-delay:.6s}
+#links>a::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.3) 50%,transparent 70%);transform:translateX(-130%);transition:transform .6s}
+#links>a:hover::after{transform:translateX(130%)}
+#links>a.on::before{content:"";position:absolute;left:50%;bottom:3px;width:16px;height:3px;margin-left:-8px;border-radius:3px;background:var(--ac);animation:navDot 1.8s ease-in-out infinite}
+#links>a.admin-nav.on::before{background:#052d25}
+.nav-badge{position:absolute;top:2px;right:4px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:#f87171;color:#fff;font-size:.62rem;font-weight:700;display:grid;place-items:center;animation:pulse 1.8s infinite}.nav-badge[hidden]{display:none}
+@keyframes navIn{from{opacity:0;transform:translateY(-10px)}}@keyframes navDot{50%{width:26px}}
+@media(max-width:1299px){#links{max-height:calc(100vh - 64px);overflow:auto}#links.open{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.5rem}#links>a,#links>button,#links>#theme{width:100%}}
+/* ===== Page animations ===== */
+main{animation:pageIn .5s both}@keyframes pageIn{from{opacity:0;transform:translateY(10px)}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .6s,transform .6s}.reveal.show{opacity:1;transform:none}
+.hero h1{background:linear-gradient(90deg,var(--tx),var(--ac),#34d399,var(--tx));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:in .7s both,shine 8s linear infinite}@keyframes shine{to{background-position:-300% 0}}
+.btn{position:relative;overflow:hidden}.btn:active{transform:scale(.96)}.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:rip .6s linear;pointer-events:none}@keyframes rip{to{transform:scale(4);opacity:0}}

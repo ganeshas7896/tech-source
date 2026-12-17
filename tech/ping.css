@@ -1,0 +1,27 @@
+.ping-wrap{max-width:1150px}.ping-auth{max-width:420px;margin:2rem auto;text-align:center;animation:in .6s both}.ping-auth .form{text-align:left}
+.bell{font-size:3rem;display:inline-block;transform-origin:50% 8%;animation:ring 2.4s ease-in-out infinite}
+@keyframes ring{0%,45%,100%{transform:rotate(0)}5%{transform:rotate(18deg)}10%{transform:rotate(-16deg)}15%{transform:rotate(12deg)}20%{transform:rotate(-9deg)}25%{transform:rotate(5deg)}30%{transform:rotate(0)}}
+.ptabs{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin:1rem 0}.ptabs button{height:40px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);transition:.25s}.ptabs .on{background:var(--ac);color:#032033;font-weight:700}
+.ping-app{display:grid;grid-template-columns:300px 1fr;height:min(78vh,720px);min-height:480px;border:1px solid var(--bd);border-radius:16px;overflow:hidden;background:var(--bg2);animation:in .5s both}
+.ping-side{display:flex;flex-direction:column;gap:.5rem;padding:.7rem;border-right:1px solid var(--bd);overflow:auto}.ping-me{display:flex;align-items:center;justify-content:space-between;gap:.5rem}.ping-me b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.9rem}.ping-me .btn{margin:0}
+.person,.chat{display:block;width:100%;text-align:left;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:.5rem .65rem;transition:transform .2s,border-color .2s}.person:hover,.chat:hover,.chat.on{border-color:var(--ac);transform:translateX(3px)}.chat.on{background:color-mix(in srgb,var(--ac) 12%,var(--bg))}
+.chat .row{display:flex;justify-content:space-between;gap:.5rem;align-items:center}.chat b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chat small,.chat .last{color:var(--mut);font-size:.8rem}.chat .last{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.badge2{background:#34d399;color:#052d25;border-radius:99px;min-width:20px;height:20px;padding:0 6px;font-size:.75rem;font-weight:700;display:grid;place-items:center;animation:pop .35s}
+.ping-main{display:flex;flex-direction:column;min-width:0;min-height:0}.ping-main>#pChat{display:flex;flex-direction:column;height:100%;min-height:0}.ping-main #pChat[hidden]{display:none}.ping-empty{margin:auto;color:var(--mut)}
+.ping-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.6rem .9rem;border-bottom:1px solid var(--bd)}.ping-head small{display:block;color:var(--mut);font-size:.78rem}.ping-head .btn{margin:0}
+#pMsgs{flex:1;overflow:auto;padding:.8rem;display:flex;flex-direction:column;gap:.45rem}
+.sep{align-self:center;font-size:.75rem;color:var(--mut);background:var(--bg);border:1px solid var(--bd);border-radius:99px;padding:.1rem .7rem;margin:.4rem 0}
+.msg{position:relative;max-width:78%;padding:.45rem .75rem;border-radius:14px;background:var(--bg);border:1px solid var(--bd);animation:pop .3s both;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:var(--ac);color:#032033;border-color:transparent;border-bottom-right-radius:4px}.msg.them{align-self:flex-start;border-bottom-left-radius:4px}
+.msg .tx{white-space:pre-wrap}.msg .who{display:block;font-weight:700;color:#34d399}.msg .meta,.msg .dur{display:block;font-size:.7rem;opacity:.7;margin-top:.15rem;text-align:right}.msg .gone{opacity:.65}
+.msg audio{display:block;width:230px;max-width:100%;height:36px}
+.acts{position:absolute;top:-14px;right:6px;display:flex;gap:2px;opacity:0;transform:translateY(4px);transition:.2s}.msg:hover .acts,.msg:focus-within .acts{opacity:1;transform:none}.acts button{border:1px solid var(--bd);background:var(--bg2);border-radius:8px;width:28px;height:26px;padding:0;font-size:.8rem}
+.pingmsg{background:color-mix(in srgb,#f5bf42 25%,var(--bg));color:var(--tx);border-color:#f5bf42}.ringer{display:inline-block;transform-origin:50% 8%;animation:ring 1.2s ease-in-out 3}
+#pEditing{padding:.3rem .9rem;background:color-mix(in srgb,#f5bf42 20%,var(--bg2));font-size:.85rem;display:flex;justify-content:space-between}#pEditing button{border:0;background:none;color:var(--tx)}#pEditing[hidden]{display:none}
+.ping-compose{display:flex;gap:.4rem;padding:.6rem;border-top:1px solid var(--bd)}.ping-compose input{flex:1;min-width:0}.ping-compose .btn{margin:0}
+#pMic{width:44px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);font-size:1.1rem}#pMic.rec{background:#f87171;animation:recPulse 1s infinite}
+@keyframes recPulse{0%{box-shadow:0 0 0 0 rgba(248,113,113,.7)}100%{box-shadow:0 0 0 14px transparent}}@keyframes pop{from{opacity:0;transform:scale(.92) translateY(8px)}}
+.shake{animation:shk .6s}@keyframes shk{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.ping-modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(0,0,0,.55);animation:in .2s}.ping-modal[hidden]{display:none}.ping-modal .card{width:min(420px,92vw);display:grid;gap:.6rem}.ping-modal .card:hover{transform:none}
+.chip{border:1px solid var(--ac);background:none;color:var(--tx);border-radius:99px;padding:.15rem .6rem;margin:0 .3rem .3rem 0}#pFound,#gFound{display:grid;gap:.3rem}
+@media(max-width:800px){.ping-app{grid-template-columns:1fr;height:auto}.ping-side{max-height:260px;border-right:0;border-bottom:1px solid var(--bd)}.ping-main{height:70vh}.msg{max-width:90%}.acts{opacity:1;transform:none}}

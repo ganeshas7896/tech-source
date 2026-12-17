@@ -1,0 +1,6 @@
+-- Ping messenger: NEW separate database (import in phpMyAdmin, or let ping-api.php auto-create the tables).
+
+CREATE TABLE IF NOT EXISTS ping_users(id INT AUTO_INCREMENT PRIMARY KEY,username VARCHAR(30) NOT NULL UNIQUE,display_name VARCHAR(60) NOT NULL,password_hash VARCHAR(255) NOT NULL,last_seen DATETIME NULL,created_at DATETIME DEFAULT CURRENT_TIMESTAMP) CHARACTER SET utf8mb4;
+CREATE TABLE IF NOT EXISTS ping_chats(id INT AUTO_INCREMENT PRIMARY KEY,type ENUM('direct','group') NOT NULL,name VARCHAR(80) NULL,created_by INT NOT NULL,created_at DATETIME DEFAULT CURRENT_TIMESTAMP) CHARACTER SET utf8mb4;
+CREATE TABLE IF NOT EXISTS ping_members(chat_id INT NOT NULL,user_id INT NOT NULL,last_read_id INT NOT NULL DEFAULT 0,joined_at DATETIME DEFAULT CURRENT_TIMESTAMP,PRIMARY KEY(chat_id,user_id),INDEX(user_id)) CHARACTER SET utf8mb4;
+CREATE TABLE IF NOT EXISTS ping_messages(id INT AUTO_INCREMENT PRIMARY KEY,chat_id INT NOT NULL,sender_id INT NOT NULL,kind ENUM('text','voice','ping') NOT NULL DEFAULT 'text',body TEXT NULL,audio_file VARCHAR(80) NULL,duration SMALLINT NOT NULL DEFAULT 0,created_at DATETIME DEFAULT CURRENT_TIMESTAMP,edited_at DATETIME NULL,deleted_at DATETIME NULL,INDEX(chat_id,id)) CHARACTER SET utf8mb4;
